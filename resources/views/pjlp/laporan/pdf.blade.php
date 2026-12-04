@@ -20,6 +20,7 @@
         .badge-acc { color: #059669; font-weight: bold; }
         .badge-ditolak { color: #dc2626; font-weight: bold; }
         .badge-pending { color: #d97706; font-weight: bold; }
+        .link-bukti { color: #2563eb; text-decoration: underline; font-weight: bold; }
         
         .signature-table { width: 100%; margin-top: 30px; border-collapse: collapse; page-break-inside: avoid; }
         .signature-table td { text-align: center; vertical-align: top; width: 50%; font-size: 9px; }
@@ -103,10 +104,11 @@
         <thead>
             <tr>
                 <th width="4%">NO</th>
-                <th width="12%">TANGGAL</th>
-                <th width="22%">AKTIVITAS KINERJA</th>
-                <th width="38%">URAIAN TUGAS / PEKERJAAN</th>
-                <th width="12%">VALIDASI</th>
+                <th width="11%">TANGGAL</th>
+                <th width="20%">AKTIVITAS KINERJA</th>
+                <th width="33%">URAIAN TUGAS / PEKERJAAN</th>
+                <th width="10%">BUKTI</th>
+                <th width="10%">VALIDASI</th>
                 <th width="12%">CATATAN</th>
             </tr>
         </thead>
@@ -120,6 +122,15 @@
                     <td><strong>{{ $item->aktivitas_kinerja }}</strong></td>
                     <td>{{ $item->uraian_tugas }}</td>
                     <td style="text-align: center;">
+                        @if($item->file_bukti)
+                            <a href="{{ url(\Illuminate\Support\Facades\Storage::url($item->file_bukti)) }}" target="_blank" class="link-bukti">
+                                Lihat Bukti
+                            </a>
+                        @else
+                            <span style="color: #999;">-</span>
+                        @endif
+                    </td>
+                    <td style="text-align: center;">
                         @if(in_array(strtolower($item->status_validasi), ['disetujui', 'acc']))
                             <span class="badge-acc">Disetujui</span>
                         @elseif(in_array(strtolower($item->status_validasi), ['ditolak', 'rejected', 'direvisi', 'revisi']))
@@ -132,7 +143,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" style="text-align: center; font-style: italic; color: #777; padding: 10px;">
+                    <td colspan="7" style="text-align: center; font-style: italic; color: #777; padding: 10px;">
                         Belum ada laporan kinerja yang diinput untuk bulan ini.
                     </td>
                 </tr>

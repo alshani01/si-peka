@@ -19,6 +19,7 @@
         .badge-acc { color: #059669; font-weight: bold; }
         .badge-revisi { color: #dc2626; font-weight: bold; }
         .badge-pending { color: #d97706; font-weight: bold; }
+        .link-bukti { color: #2563eb; text-decoration: underline; font-weight: bold; }
         
         .footer { margin-top: 15px; width: 100%; font-size: 8px; text-align: right; color: #555; }
     </style>
@@ -72,10 +73,12 @@
                 <thead>
                     <tr>
                         <th width="4%">NO</th>
-                        <th width="12%">TANGGAL</th>
-                        <th width="50%">URAIAN TUGAS / PEKERJAAN</th>
-                        <th width="16%">STATUS VALIDASI</th>
-                        <th width="18%">CATATAN ATASAN</th>
+                        <th width="10%">TANGGAL</th>
+                        <th width="20%">AKTIVITAS KINERJA</th>
+                        <th width="32%">URAIAN TUGAS / PEKERJAAN</th>
+                        <th width="9%">BUKTI</th>
+                        <th width="11%">STATUS VALIDASI</th>
+                        <th width="14%">CATATAN ATASAN</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -86,7 +89,19 @@
                                 {{ \Carbon\Carbon::parse($kegiatan->tanggal_tugas ?? $kegiatan->tanggal ?? now())->translatedFormat('d M Y') }}
                             </td>
                             <td>
+                                <strong>{{ $kegiatan->aktivitas_kinerja ?? '-' }}</strong>
+                            </td>
+                            <td>
                                 {{ $kegiatan->uraian_tugas ?? $kegiatan->deskripsi_kegiatan ?? $kegiatan->kegiatan ?? $kegiatan->judul_kegiatan ?? '-' }}
+                            </td>
+                            <td style="text-align: center;">
+                                @if(!empty($kegiatan->file_bukti))
+                                    <a href="{{ url(\Illuminate\Support\Facades\Storage::url($kegiatan->file_bukti)) }}" target="_blank" class="link-bukti">
+                                        Lihat Bukti
+                                    </a>
+                                @else
+                                    <span style="color: #999;">-</span>
+                                @endif
                             </td>
                             <td style="text-align: center;">
                                 @if(in_array(strtolower($kegiatan->status_validasi), ['disetujui', 'acc']))
@@ -103,7 +118,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" style="text-align: center; color: #6b7280; font-style: italic; padding: 6px;">
+                            <td colspan="7" style="text-align: center; color: #6b7280; font-style: italic; padding: 6px;">
                                 Tidak ada pengajuan laporan kegiatan pada periode ini.
                             </td>
                         </tr>
@@ -118,7 +133,7 @@
     @endforelse
 
     <div class="footer">
-        Tanggal Cetak: {{ date('d-m-Y H:i:s') }} | SiPADU - Sistem Informasi Pelaporan Kinerja PJLP Dinas KPKP
+        Tanggal Cetak: {{ date('d-m-Y H:i:s') }} | SI-PEKA - Sistem Informasi Pelaporan Kinerja PJLP Dinas KPKP
     </div>
 
 </body>
